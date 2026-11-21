@@ -1,33 +1,39 @@
+//! Integration tests for sigmaos-tools-omacalc.
+
 use sigmaos_tools_omacalc::Calculator;
 
-#[test]
-fn test_basic_arithmetic_aaa() {
-    // Arrange
-    let mut calc = Calculator::new();
-    // Act
-    let res = calc.evaluate("10 + 5").unwrap();
-    // Assert
-    assert_eq!(res, 15.0);
+fn eval(expr: &str) -> f64 {
+    let mut c = Calculator::new();
+    c.evaluate(expr).unwrap().value
 }
 
 #[test]
-fn test_division_by_zero_aaa() {
-    // Arrange
-    let mut calc = Calculator::new();
-    // Act
-    let res = calc.evaluate("10 / 0");
-    // Assert
-    assert!(res.is_err());
+fn test_precedence() {
+    assert_eq!(eval("2+3*4"), 14.0);
+    assert_eq!(eval("(2+3)*4"), 20.0);
+    assert_eq!(eval("10-4-3"), 3.0);
 }
 
 #[test]
-fn test_history_tracking_aaa() {
-    // Arrange
-    let mut calc = Calculator::new();
-    // Act
-    calc.evaluate("2 * 3").unwrap();
-    calc.evaluate("4 + 4").unwrap();
-    // Assert
-    assert_eq!(calc.history_len(), 2);
-    assert_eq!(calc.last_result(), Some(8.0));
+fn test_functions_and_constants() {
+    assert_eq!(eval("sqrt(9)+abs(-2)"), 5.0);
+    assert!((eval("sin(0)") - 0.0).abs() < 1e-9);
+    assert_eq!(eval("max(1,9,3)"), 9.0);
+}
+
+#[test]
+fn test_history() {
+    let mut c = Calculator::new();
+    c.evaluate("1+1").unwrap();
+    c.evaluate("2*3").unwrap();
+    assert_eq!(c.history.len(), 2);
+    assert_eq!(c.last(), Some(6.0));
+}
+
+#[test]
+fn test_errors() {
+    let mut c = Calculator::new();
+    assert!(c.evaluate("").is_err() || c.evaluate(" ").is_err());
+    assert!(c.evaluate("1/0").is_err());
+    assert!(c.evaluate("(1").is_err());
 }

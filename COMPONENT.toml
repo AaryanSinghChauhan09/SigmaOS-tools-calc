@@ -1,16 +1,16 @@
 [component]
 name = "SigmaOS-tools-omacalc"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS Tools omacalc - Desktop calculator engine (omacom/omacalc parity)"
-upstream = []
+upstream = ["https://github.com/omacom/omacalc"]
 
 [contract]
-provides = ["component"]
+provides = ["expr-engine", "calculator", "history"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 9 tests pass (precedence, functions, errors)"
 next_milestone = "Hardware and runtime integration"
