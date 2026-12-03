@@ -3,8 +3,8 @@ name = "SigmaOS-tools-omacalc"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omacalc - Desktop calculator engine (omacom/omacalc parity)"
-upstream = ["https://github.com/omacom/omacalc"]
+description = "SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/omacalc"]
 
 [contract]
 provides = ["expr-engine", "calculator", "history"]

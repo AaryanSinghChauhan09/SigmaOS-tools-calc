@@ -1,6 +1,6 @@
 //! SigmaOS tools-omacalc component.
 //!
-//! Rust implementation of `omacom/omacalc`: Omarchy's simple calculator.
+//! Rust implementation of `AaryanSinghChauhan09/omacalc`: SigmaOS's simple calculator.
 //!
 //! This port implements the expression engine: tokenizer, recursive-
 //! descent parser (precedence: +-, */%, unary, power, functions,
