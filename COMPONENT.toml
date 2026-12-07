@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-tools-omacalc"
+name = "SigmaOS-tools-calc"
 tier = 2
 stability = "beta"
 language = "rust"
