@@ -87,7 +87,10 @@ fn tokenize(s: &str) -> Result<Vec<Tok>, crate::CalcError> {
         if c.is_ascii_digit() || c == '.' {
             let start = i;
             while i < chars.len()
-                && (chars[i].is_ascii_digit() || chars[i] == '.' || chars[i] == 'e' || chars[i] == 'E'
+                && (chars[i].is_ascii_digit()
+                    || chars[i] == '.'
+                    || chars[i] == 'e'
+                    || chars[i] == 'E'
                     || ((chars[i] == '+' || chars[i] == '-')
                         && i > start
                         && (chars[i - 1] == 'e' || chars[i - 1] == 'E')))
@@ -106,7 +109,9 @@ fn tokenize(s: &str) -> Result<Vec<Tok>, crate::CalcError> {
             while i < chars.len() && chars[i].is_ascii_alphabetic() {
                 i += 1;
             }
-            toks.push(Tok::Ident(chars[start..i].iter().collect::<String>().to_lowercase()));
+            toks.push(Tok::Ident(
+                chars[start..i].iter().collect::<String>().to_lowercase(),
+            ));
             continue;
         }
         match c {
@@ -258,7 +263,9 @@ impl<'a> Parser<'a> {
                     }
                     call_function(&name, &args)
                 } else {
-                    Err(crate::CalcError::Parse(format!("unknown identifier `{name}`")))
+                    Err(crate::CalcError::Parse(format!(
+                        "unknown identifier `{name}`"
+                    )))
                 }
             }
             Some(t) => Err(crate::CalcError::Parse(format!("unexpected token {t:?}"))),
@@ -280,45 +287,107 @@ fn call_function(name: &str, args: &[f64]) -> Result<f64, crate::CalcError> {
     };
     match name {
         "sqrt" => {
-            if args.len() != 1 { return Err(arity_err(1)); }
-            if args[0] < 0.0 { return Err(crate::CalcError::Math("sqrt of negative".into())); }
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            if args[0] < 0.0 {
+                return Err(crate::CalcError::Math("sqrt of negative".into()));
+            }
             Ok(args[0].sqrt())
         }
-        "abs" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].abs()) }
-        "sin" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].sin()) }
-        "cos" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].cos()) }
-        "tan" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].tan()) }
+        "abs" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].abs())
+        }
+        "sin" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].sin())
+        }
+        "cos" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].cos())
+        }
+        "tan" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].tan())
+        }
         "ln" => {
-            if args.len() != 1 { return Err(arity_err(1)); }
-            if args[0] <= 0.0 { return Err(crate::CalcError::Math("ln of non-positive".into())); }
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            if args[0] <= 0.0 {
+                return Err(crate::CalcError::Math("ln of non-positive".into()));
+            }
             Ok(args[0].ln())
         }
         "log" => {
-            if args.len() != 1 { return Err(arity_err(1)); }
-            if args[0] <= 0.0 { return Err(crate::CalcError::Math("log of non-positive".into())); }
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            if args[0] <= 0.0 {
+                return Err(crate::CalcError::Math("log of non-positive".into()));
+            }
             Ok(args[0].log10())
         }
-        "exp" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].exp()) }
-        "floor" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].floor()) }
-        "ceil" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].ceil()) }
-        "round" => { if args.len() != 1 { return Err(arity_err(1)); } Ok(args[0].round()) }
+        "exp" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].exp())
+        }
+        "floor" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].floor())
+        }
+        "ceil" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].ceil())
+        }
+        "round" => {
+            if args.len() != 1 {
+                return Err(arity_err(1));
+            }
+            Ok(args[0].round())
+        }
         "min" => {
-            if args.is_empty() { return Err(arity_err(1)); }
+            if args.is_empty() {
+                return Err(arity_err(1));
+            }
             Ok(args.iter().cloned().fold(f64::INFINITY, f64::min))
         }
         "max" => {
-            if args.is_empty() { return Err(arity_err(1)); }
+            if args.is_empty() {
+                return Err(arity_err(1));
+            }
             Ok(args.iter().cloned().fold(f64::NEG_INFINITY, f64::max))
         }
         "pow" => {
-            if args.len() != 2 { return Err(arity_err(2)); }
+            if args.len() != 2 {
+                return Err(arity_err(2));
+            }
             Ok(args[0].powf(args[1]))
         }
         "hypot" => {
-            if args.len() != 2 { return Err(arity_err(2)); }
+            if args.len() != 2 {
+                return Err(arity_err(2));
+            }
             Ok(args[0].hypot(args[1]))
         }
-        _ => Err(crate::CalcError::Parse(format!("unknown function `{name}`"))),
+        _ => Err(crate::CalcError::Parse(format!(
+            "unknown function `{name}`"
+        ))),
     }
 }
 
