@@ -1,6 +1,6 @@
-//! Integration tests for sigmaos-tools-omacalc.
+//! Integration tests for sigmaos-tools-sigmaos-tools-calc.
 
-use sigmaos_tools_omacalc::Calculator;
+use sigmaos_tools_calc::Calculator;
 
 fn eval(expr: &str) -> f64 {
     let mut c = Calculator::new();

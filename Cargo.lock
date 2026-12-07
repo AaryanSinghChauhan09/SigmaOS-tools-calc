@@ -97,7 +97,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sigmaos-tools-omacalc"
+name = "sigmaos-tools-calc"
 version = "0.1.0"
 dependencies = [
  "tempfile",

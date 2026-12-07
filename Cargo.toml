@@ -1,17 +1,13 @@
 [package]
-name = "sigmaos-tools-omacalc"
+name = "sigmaos-tools-calc"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS tools-calc component"
 
 [lib]
-name = "sigmaos_tools_omacalc"
+name = "sigmaos_tools_calc"
 path = "src/lib.rs"
-
-[[bin]]
-name = "omacalc"
-path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"
