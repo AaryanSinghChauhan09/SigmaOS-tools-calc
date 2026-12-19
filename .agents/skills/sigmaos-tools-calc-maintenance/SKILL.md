@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-calc-maintenance
-description: Maintain SigmaOS-tools-calc (system): SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)
+description: "Maintain SigmaOS-tools-calc (system): SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)"
 ---
 
 # SigmaOS-tools-calc Maintenance & Parity Skill
