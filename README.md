@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `expr-engine`, `calculator`, `history`
 
+## CLI
+
+```
+usage: sigmaos-tools-calc <expression>
+```
+
 ## Next milestone
 
 Hardware and runtime integration
