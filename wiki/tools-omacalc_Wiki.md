@@ -4,7 +4,7 @@ SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc 
 
 ## Component contract
 
-- **Provides:** expr-engine, calculator, history
+- **Provides:** `expr-engine`, `calculator`, `history`
 - **Maturity:** Implemented
 - **Language:** rust
 
