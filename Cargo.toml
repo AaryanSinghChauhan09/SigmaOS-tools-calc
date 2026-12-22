@@ -3,7 +3,7 @@ name = "sigmaos-tools-calc"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS tools-calc component"
+description = "SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)"
 
 [lib]
 name = "sigmaos_tools_calc"
