@@ -1,6 +1,6 @@
 # SigmaOS-tools-calc Component Wiki
 
-SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)
+Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)
 
 ## Component contract
 

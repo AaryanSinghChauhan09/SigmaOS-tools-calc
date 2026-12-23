@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-calc` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-tools-calc` |
 | **Kebab** | `tools-calc` |
-| **Description** | SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity) |
+| **Description** | Desktop calculator engine (AaryanSinghChauhan09/omacalc parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

@@ -3,7 +3,7 @@ name = "SigmaOS-tools-calc"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)"
+description = "Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/omacalc"]
 

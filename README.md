@@ -1,6 +1,6 @@
 # SigmaOS-tools-calc
 
-- **Description:** SigmaOS Tools omacalc - Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)
+- **Description:** Desktop calculator engine (AaryanSinghChauhan09/omacalc parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 4 source file(s), ~496 non-empty LOC
 - **Tests:** `tests/` present
